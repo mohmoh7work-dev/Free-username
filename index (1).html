@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GhostName — Invisible Username Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <main class="container">
+    <header class="header">
+      <div class="badge">UNICODE PADDING &amp; BYPASS TOOL</div>
+      <h1>Ghost<span>Name</span></h1>
+      <p>Pad 1, 2, or 3-character names with invisible Unicode letters, hidden tag numbers, or zero-width fillers.</p>
+    </header>
+
+    <section class="card">
+      <!-- Quick Presets -->
+      <div class="section-label">Quick Presets</div>
+      <div class="presets" id="presets">
+        <button class="preset-btn active" data-char="3164" data-len="4" data-pos="wrap" data-anchor="none">Letter-Class Wrap</button>
+        <button class="preset-btn" data-char="TAG_NUM" data-len="4" data-pos="wrap" data-anchor="none">Hidden Tag Numbers</button>
+        <button class="preset-btn" data-char="TAG_ALPHA" data-len="4" data-pos="wrap" data-anchor="none">Hidden Tag Letters</button>
+        <button class="preset-btn" data-char="200B" data-len="4" data-pos="after" data-anchor="none">Zero-Width (No Gap)</button>
+      </div>
+
+      <!-- Username Input -->
+      <div class="input-group">
+        <label for="usernameInput">Your Short Name</label>
+        <div class="input-wrapper">
+          <input
+            type="text"
+            id="usernameInput"
+            placeholder="e.g. m, mo, moh..."
+            maxlength="32"
+            autocomplete="off"
+            spellcheck="false"
+            value="m"
+          />
+          <button id="clearBtn" class="icon-btn" title="Clear input" aria-label="Clear input">&times;</button>
+        </div>
+      </div>
+
+      <!-- Controls Grid -->
+      <div class="controls-grid">
+        <div class="control-item">
+          <label for="targetLength">Target Length: <strong id="lengthVal">4</strong> chars</label>
+          <input type="range" id="targetLength" min="2" max="20" value="4" />
+          <div class="range-ticks">
+            <span>2</span>
+            <span>6</span>
+            <span>12</span>
+            <span>20</span>
+          </div>
+        </div>
+
+        <div class="control-item">
+          <label for="charSelect">Hidden Character Type</label>
+          <select id="charSelect">
+            <optgroup label="Unicode Letter-Class (Passes Unicode Letter Checks)">
+              <option value="3164" selected>Hangul Filler (U+3164) — Letter (Lo)</option>
+              <option value="115F">Hangul Choseong Filler (U+115F) — Letter (Lo)</option>
+              <option value="1160">Hangul Jungseong Filler (U+1160) — Letter (Lo)</option>
+              <option value="FFA0">Halfwidth Hangul Filler (U+FFA0) — Letter (Lo)</option>
+            </optgroup>
+            <optgroup label="Hidden Unicode Tag Digits &amp; Letters">
+              <option value="TAG_NUM">Hidden Tag Digits (U+E0030–E0039)</option>
+              <option value="TAG_ALPHA">Hidden Tag Letters (U+E0061–E007A)</option>
+            </optgroup>
+            <optgroup label="Zero-Width &amp; Blank Fillers">
+              <option value="200B">Zero Width Space (U+200B) — Truly zero width</option>
+              <option value="2800">Braille Pattern Blank (U+2800) — Great fallback</option>
+              <option value="200C">Zero Width Non-Joiner (U+200C) — Zero width</option>
+              <option value="2060">Word Joiner (U+2060) — No line break</option>
+              <option value="00AD">Soft Hyphen (U+00AD) — Stealth fallback</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+
+      <!-- Placement Mode -->
+      <div class="control-item">
+        <label>Hidden Character Placement</label>
+        <div class="segmented" id="placementGroup">
+          <button class="seg-btn active" data-pos="wrap" title="Puts at least 1 hidden char at the start and 1 at the end">Start &amp; End</button>
+          <button class="seg-btn" data-pos="before">Start Only</button>
+          <button class="seg-btn" data-pos="after">End Only</button>
+          <button class="seg-btn" data-pos="between">Between</button>
+        </div>
+      </div>
+
+      <!-- Strict Start/End Rule Helper -->
+      <div class="toggle-box">
+        <label class="toggle-row" for="forceEdgesToggle">
+          <input type="checkbox" id="forceEdgesToggle" checked />
+          <span><strong>Force Start &amp; End Hidden Wrapper</strong> — Always adds at least 1 hidden char before &amp; after your name even if it already meets target length.</span>
+        </label>
+      </div>
+
+      <!-- Output Area -->
+      <div class="output-box">
+        <div class="output-header">
+          <span>Generated Username</span>
+          <div class="stats">
+            <span id="visibleCount">Visible: 1</span>
+            <span class="dot">&bull;</span>
+            <span id="hiddenCount">Hidden: 3</span>
+            <span class="dot">&bull;</span>
+            <span id="totalCount">Total: 4</span>
+          </div>
+        </div>
+
+        <div class="preview-row">
+          <div class="preview-display" id="previewDisplay"></div>
+          <button id="copyBtn" class="copy-btn">
+            <span id="copyText">Copy</span>
+          </button>
+        </div>
+
+        <div class="xray-wrapper">
+          <div class="xray-label">X-Ray View (shows exact hidden characters &amp; positions):</div>
+          <div class="xray-display" id="xrayDisplay"></div>
+        </div>
+      </div>
+
+      <!-- Extra Quick Actions -->
+      <div class="footer-actions">
+        <button id="copyCharOnlyBtn" class="secondary-btn">Copy Single Hidden Char</button>
+        <button id="testAllBtn" class="secondary-btn">Try All Bypass Variants</button>
+      </div>
+
+      <!-- All Variants Drawer -->
+      <div class="variants-panel hidden" id="variantsPanel">
+        <div class="variants-header">
+          <span>All Character Variants (Click to Copy)</span>
+          <button id="closeVariantsBtn" class="icon-btn" aria-label="Close">&times;</button>
+        </div>
+        <div class="variants-list" id="variantsList"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p><strong>Note:</strong> Unicode Letter-Class fillers (<code>U+3164</code>, <code>U+115F</code>) and Tag Digits pass platforms that allow Unicode letters/tags. Strict ASCII-only handles (like Instagram <code>@username</code>) only allow visible <code>a–z</code> and <code>0–9</code>—use these in Display Names instead.</p>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast">Copied to clipboard!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
